@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MyTube PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT AWESOME POU ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#f0e6ff;
+  --text:#1a1a1a;
+  --card:#fff;
+  --accent:#9b59b6;
+  --headerGradient: linear-gradient(90deg, #9b59b6, #8e44ad);
+}
+.dark{
+  --bg:#1c1c1c;
+  --text:#fff;
+  --card:#2c2c2c;
+  --accent:#9b59b6;
+  --headerGradient: linear-gradient(90deg, #2c2c2c, #3d3d3d);
+}
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* HEADER ANIMÉ */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  background: var(--headerGradient);
+  color:#fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: sticky;
+  top:0;
+  z-index:100;
+  animation: fadeInHeader 1s ease-in;
+}
+@keyframes fadeInHeader{
+  0%{opacity:0; transform: translateY(-20px);}
+  100%{opacity:1; transform: translateY(0);}
+}
+
+header h2{
+  cursor:pointer;
+  margin:0;
+  font-size:24px;
+  display:flex; align-items:center;
+  gap:8px;
+  transition: transform 0.3s;
+}
+header h2:hover{ transform: scale(1.05); }
+
+header input{
+  padding:8px 12px;
+  border-radius:8px;
+  border:none;
+  width:200px;
+  transition: 0.3s;
+}
+header input:focus{
+  outline:none;
+  box-shadow: 0 0 6px var(--accent);
+}
+header button{
+  background: none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+  transition: 0.3s;
+}
+header button:hover{ transform: scale(1.2); }
+
+/* CONTAINER + SIDEBAR */
+.container{ display:flex; transition: all 0.3s; }
+.sidebar{
+  width:220px;
+  background: var(--card);
+  min-height:100vh;
+  padding:20px 10px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--text);
+  padding:12px 15px;
+  text-decoration:none;
+  margin-bottom:8px;
+  border-radius:8px;
+  font-weight:500;
+  transition: 0.3s, transform 0.3s;
+}
+.sidebar a:hover{
+  background: var(--accent);
+  color:#fff;
+  transform: scale(1.05);
+}
+
+/* VIDEO GRID MODERN */
+.video-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+  justify-content:flex-start;
+  transition: all 0.3s;
+}
+.card{
+  background:var(--card);
+  width:280px;
+  cursor:pointer;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+.card:hover{
+  transform: scale(1.05);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  transition:0.3s;
+}
+.card h4{
+  margin:8px 12px 0 12px;
+  font-size:16px;
+}
+.card p{
+  margin:5px 12px 12px 12px;
+  font-size:14px;
+  color:#555;
+}
+/* BOUTON REGARDER */
+.card button{
+  position:absolute;
+  bottom:10px; left:50%;
+  transform: translateX(-50%);
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card button:hover{ transform: translateX(-50%) scale(1.1); }
+
+/* PLAYER PAGE */
+#playerPage{ display:none; padding:20px; animation: fadeIn 0.5s ease-in;}
+@keyframes fadeIn{
+  0%{opacity:0;}
+  100%{opacity:1;}
+}
+#player video{
+  width:100%;
+  max-width:800px;
+  aspect-ratio:16/9;
+  height:auto;
+  border-radius:12px;
+}
+#suggested{ margin-top:20px; }
+.sug-card{
+  display:flex; gap:10px;
+  margin-bottom:12px;
+  cursor:pointer;
+  align-items:center;
+  transition:0.3s;
+}
+.sug-card:hover{ transform: scale(1.03);}
+.sug-card img{
+  width:140px;
+  height:90px;
+  object-fit:cover;
+  border-radius:5px;
+}
+.sug-card div h4{
+  margin:0; font-size:15px;
+}
+
+/* MINI PLAYER MODERN */
+#miniPlayer{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  width:240px;
+  height:140px;
+  background:#000;
+  display:none;
+  border-radius:12px;
+  overflow:hidden;
+  z-index:9999;
+  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+  cursor:grab;
+  animation: miniAppear 0.5s ease-out;
+}
+@keyframes miniAppear{
+  0%{opacity:0; transform: translateY(20px);}
+  100%{opacity:1; transform: translateY(0);}
+}
+#miniPlayer:active{ cursor:grabbing; }
+#miniPlayer video{
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  object-fit:cover;
+}
+
+/* COMMENTS */
+.comment-box input{ width:80%; padding:5px; border-radius:5px; border:1px solid #ccc; }
+.comment-box button{ padding:5px 10px; border-radius:5px; border:none; background:var(--accent); color:#fff; cursor:pointer; transition:0.3s;}
+.comment-box button:hover{ transform:scale(1.05); }
+
+/* LIBRARY */
+#libraryPage{ display:none; padding:20px; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{ display:none; }
+  .video-list{ justify-content:center; }
+}
+@media(max-width:500px){
+  header input{ width:120px; }
+  .card{ width:90%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2><i class="fas fa-play-circle"></i> MyTube PRO</h2>
+  <input type="text" id="search" placeholder="Rechercher..." onkeyup="searchVideo()">
+  <button onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="container">
+  <nav class="sidebar">
+    <a onclick="goHome()"><i class="fas fa-home"></i> Accueil</a>
+    <a onclick="showLibrary()"><i class="fas fa-folder"></i> Bibliothèque</a>
+  </nav>
+
+  <main>
+    <!-- VIDEO GRID -->
+    <div class="video-list" id="videos">
+      <div class="card" onclick="openVideo('video/video2.mp4','image/bacground.jpeg','firstvdeo','bla.')">
+        <img src="image/bacground.jpeg">
+        <h4>Hanslenetmarcelin</h4>
+        <p>premier video.</p>
+        <button>Regarder</button>
+      </div>
+
+      <div class="card" onclick="openVideo('video/vdeo3.mp4','image/thumb2.jpg','Test2','Hanslenetmarcelin.')">
+        <img src="image/hans1.jpeg">
+        <h4>My 2025 video</h4>
+        <p>Ty God.</p>
+        <button>Regarder</button>
+      </div>
+
+       <div class="card" onclick="openVideo('video/vdeeo4.mp4','image/bacground.jpeg','firstvdeo','bla.')">
+        <img src="image/bacground.jpeg">
+        <h4>Hanslenetmarcelin</h4>
+        <p>premier video.</p>
+        <button>Regarder</button>
+      </div>
+    </div>
+
+    <!-- PLAYER PAGE -->
+    <div id="playerPage">
+      <button onclick="goHome()">🏠 Accueil</button>
+      <div id="player"></div>
+      <h3 id="videoTitle"></h3>
+      <p id="desc"></p>
+      <button onclick="addToLibrary()">+ Ajouter à la bibliothèque</button>
+
+      <h3>Commentaires</h3>
+      <div class="comment-box">
+        <input id="commentInput" placeholder="Votre commentaire">
+        <button onclick="addComment()">Envoyer</button>
+      </div>
+      <ul id="comments"></ul>
+
+      <h3>Autres vidéos</h3>
+      <div id="suggested"></div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div id="libraryPage">
+      <h2>📁 Bibliothèque</h2>
+      <div id="libList"></div>
+    </div>
+  </main>
+</div>
+
+<!-- MINI PLAYER -->
+<div id="miniPlayer"></div>
+
+<script>
+// JS rete menm jan ak ou te genyen
+let currentVideo=null;
+let library=JSON.parse(localStorage.getItem("library")||"[]");
+let miniPlayer=document.getElementById("miniPlayer");
+
+function toggleDark(){ document.body.classList.toggle("dark"); }
+
+function goHome(){
+  document.getElementById("videos").style.display="flex";
+  document.getElementById("playerPage").style.display="none";
+  document.getElementById("libraryPage").style.display="none";
+  miniPlayer.style.display="none";
+}
+
+function openVideo(src,thumb,title,desc){
+  currentVideo={src,thumb,title,desc};
+  document.getElementById("videos").style.display="none";
+  document.getElementById("playerPage").style.display="block";
+  document.getElementById("libraryPage").style.display="none";
+
+  // Lecteur
+  document.getElementById("player").innerHTML=`<video src="${src}" controls autoplay></video>`;
+  document.getElementById("videoTitle").innerText=title;
+  document.getElementById("desc").innerText=desc;
+
+  // Mini-player
+  miniPlayer.style.display="block";
+  miniPlayer.innerHTML=`<video src="${src}" autoplay muted></video>`;
+
+  loadSuggested();
+}
+
+// Suggested videos
+function loadSuggested(){
+  let suggested=document.getElementById("suggested");
+  suggested.innerHTML="";
+  let cards=document.querySelectorAll(".card");
+  cards.forEach(c=>{
+    let img=c.querySelector("img").src;
+    let title=c.querySelector("h4").innerText;
+    let desc=c.querySelector("p").innerText;
+    let src=c.getAttribute("onclick").match(/'(.*?)'/)[1];
+
+    suggested.innerHTML+=`
+      <div class="sug-card" onclick="openVideo('${src}','${img}','${title}','${desc}')">
+        <img src="${img}">
+        <div><h4>${title}</h4></div>
+      </div>`;
+  });
+}
+
+// Bibliothèque
+function addToLibrary(){
+  library.push(currentVideo);
+  localStorage.setItem("library",JSON.stringify(library));
+  alert("Vidéo ajoutée à la bibliothèque !");
+}
+
+function showLibrary(){
+  document.getElementById("libraryPage").style.display="block";
+  document.getElementById("videos").style.display="none";
+  document.getElementById("playerPage").style.display="none";
+  miniPlayer.style.display="none";
+
+  let libList=document.getElementById("libList");
+  libList.innerHTML="";
+  library.forEach(v=>{
+    libList.innerHTML+=`
+      <div class="sug-card" onclick="openVideo('${v.src}','${v.thumb}','${v.title}','${v.desc}')">
+        <img src="${v.thumb}">
+        <div><h4>${v.title}</h4></div>
+      </div>`;
+  });
+}
+
+// Commentaires
+function addComment(){
+ let input=document.getElementById("commentInput");
+ if(input.value){
+   let li=document.createElement("li");
+   li.innerText=input.value;
+   document.getElementById("comments").appendChild(li);
+   input.value="";
+ }
+}
+
+// Recherche filtrée
+function searchVideo(){
+ let val=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(c=>{
+   c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";
+ });
+}
+
+/* MINI PLAYER DRAGGABLE */
+let drag=false, offsetX=0, offsetY=0;
+miniPlayer.addEventListener("mousedown", startDrag);
+miniPlayer.addEventListener("touchstart", startDrag);
+
+function startDrag(e){
+  drag=true;
+  let rect=miniPlayer.getBoundingClientRect();
+  if(e.touches){ offsetX=e.touches[0].clientX-rect.left; offsetY=e.touches[0].clientY-rect.top; }
+  else{ offsetX=e.clientX-rect.left; offsetY=e.clientY-rect.top; }
+
+  document.addEventListener("mousemove", dragMove);
+  document.addEventListener("mouseup", endDrag);
+  document.addEventListener("touchmove", dragMove);
+  document.addEventListener("touchend", endDrag);
+}
+
+function dragMove(e){
+  if(!drag) return;
+  let x=e.touches?e.touches[0].clientX:e.clientX;
+  let y=e.touches?e.touches[0].clientY:e.clientY;
+  miniPlayer.style.left=(x-offsetX)+"px";
+  miniPlayer.style.top=(y-offsetY)+"px";
+  miniPlayer.style.bottom="auto";
+  miniPlayer.style.right="auto";
+}
+
+function endDrag(){
+  drag=false;
+  document.removeEventListener("mousemove", dragMove);
+  document.removeEventListener("mouseup", endDrag);
+  document.removeEventListener("touchmove", dragMove);
+  document.removeEventListener("touchend", endDrag);
+}
+</script>
+
+</body>
+</html>
